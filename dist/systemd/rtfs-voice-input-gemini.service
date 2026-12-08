@@ -1,0 +1,14 @@
+# rtfs-voice-input：Gemini 一般 API（收完整段音訊再連同 prompt 送出）
+# 登入時啟動、常駐（預設不啟用，啟用方式見 docs/backends/gemini.md）。
+# 所有後端都綁同一個位址（tcp://127.0.0.1:10300），同時只能啟用一個。
+# 設定（含 API key）讀 ~/.config/rtfs-voice-input/config.yaml；
+# 其他參數可用 systemctl --user edit 覆寫 ExecStart，見 docs/backends/gemini.md。
+[Unit]
+Description=rtfs-voice-input Gemini STT daemon (generateContent)
+
+[Service]
+ExecStart=/usr/bin/rtfs-voice-input daemon gemini
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

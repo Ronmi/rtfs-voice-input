@@ -1,0 +1,59 @@
+version: "2"
+
+linters:
+  # "standard" = errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    # Errors: daemon errors become OSD text in rtfs, so wrapping must stay intact.
+    - errorlint
+    - nilerr
+    - nilnesserr
+    # JSON is the rtfs interface (listen events) and the Wyoming wire format.
+    - errchkjson
+    - musttag
+    # Subprocesses (pw-record), user-given paths, backend tokens.
+    - gosec
+    # Network: Wyoming TCP now, HTTP/WebSocket backends in daemons.
+    - noctx
+    - bodyclose
+    - usestdlibvars
+    # stdout belongs to the listen protocol; see forbidigo below.
+    - forbidigo
+    # Daemons log with log/slog.
+    - sloglint
+    # General quality.
+    - gocritic
+    - misspell
+    - modernize
+    - nolintlint
+    - unconvert
+    - usetesting
+    - exhaustive
+
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: false
+    forbidigo:
+      forbid:
+        - pattern: ^(fmt\.Print(f|ln)?|print(ln)?)$
+          msg: "stdout carries listen's JSON events; write to os.Stderr (CLI) or use slog (daemon)."
+    misspell:
+      locale: US
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    sloglint:
+      kv-only: true
+
+  exclusions:
+    presets:
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - git.ronmi.tw/ronmi/rtfs-voice-input

@@ -1,0 +1,14 @@
+# rtfs-voice-input：Home Assistant 語音辨識 daemon
+# 登入時啟動、常駐（預設不啟用，啟用方式見 docs/backends/ha.md）。
+# 所有後端都綁同一個位址（tcp://127.0.0.1:10300），同時只能啟用一個。
+# 設定（含 token）讀 ~/.config/rtfs-voice-input/config.yaml；
+# 其他參數可用 systemctl --user edit 覆寫 ExecStart。
+[Unit]
+Description=rtfs-voice-input Home Assistant STT daemon
+
+[Service]
+ExecStart=/usr/bin/rtfs-voice-input daemon ha
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

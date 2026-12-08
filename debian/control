@@ -1,0 +1,22 @@
+Source: rtfs-voice-input
+Section: sound
+Priority: optional
+Maintainer: Ronmi Ren <ronmi.ren@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: rtfs-voice-input
+Architecture: amd64
+Depends: ${misc:Depends},
+         pipewire-bin,
+Description: speech-to-text service for the rtfs desktop shell
+ rtfs-voice-input records speech and turns it into text for rtfs
+ (Ronmi's Twice Flavored Shell). rtfs runs "rtfs-voice-input listen"
+ and reads JSON events from it; the recognition itself is done by one
+ of several backend daemons (Home Assistant, Gemini, or an off-the-shelf
+ Wyoming server such as wyoming-faster-whisper).
+ .
+ Each backend ships a systemd user unit, none of them enabled: install
+ what the backend needs first, then enable one unit. See
+ /usr/share/doc/rtfs-voice-input/backends/.

@@ -1,0 +1,32 @@
+#!/usr/bin/make -f
+# Go 由建置環境提供（go.mod 要求的版本比 Debian 內建的新），所以不放進 Build-Depends。
+# 編成靜態執行檔（CGO_ENABLED=0），版本號取自 debian/changelog，握手時 CLI 與 daemon 比對的就是它。
+
+include /usr/share/dpkg/pkg-info.mk
+
+export CGO_ENABLED = 0
+export GOFLAGS = -trimpath -buildvcs=false -mod=readonly
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	go build -ldflags "-s -w -X main.version=$(DEB_VERSION)" -o build/rtfs-voice-input ./cmd/rtfs-voice-input
+	script/third-party-licenses ./cmd/rtfs-voice-input > build/THIRD-PARTY-LICENSES
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	go test ./...
+endif
+
+override_dh_auto_clean:
+	rm -rf build
+
+# 每個後端的 unit 都要先裝好依賴才能啟用，所以一個都不 enable（理由見 INTENT.md「daemon 的啟用方式」）。
+# dh_installsystemduser 預設會替所有使用者 enable，這裡整個關掉。
+override_dh_installsystemduser:
+
+# 執行檔已經用 -s -w 去掉除錯資訊。
+override_dh_strip:
+override_dh_dwz:

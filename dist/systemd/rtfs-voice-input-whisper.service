@@ -1,0 +1,21 @@
+# rtfs-voice-input：wyoming-faster-whisper ＋ Whisper small（int8）＋ initial prompt
+# 安裝與設定見 docs/backends/wyoming-faster-whisper.md。
+# 所有後端都綁同一個位址，同時只能啟用一個。
+[Unit]
+Description=rtfs-voice-input STT backend: Whisper small (wyoming-faster-whisper)
+
+[Service]
+# prompt 放在檔案裡，改完 systemctl --user restart 即生效；檔案不存在時無法啟動。
+Environment=WYO_WHISPER_INITIAL_PROMPT_FILE=%h/.config/rtfs-voice-input/whisper-prompt.txt
+ExecStart=%h/.local/share/rtfs-voice-input/venvs/wyoming-faster-whisper/bin/wyoming-faster-whisper \
+	--uri tcp://127.0.0.1:10300 \
+	--data-dir %h/.local/share/rtfs-voice-input/models \
+	--local-files-only \
+	--stt-library faster-whisper \
+	--model small-int8 \
+	--language zh \
+	--cpu-threads 2
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

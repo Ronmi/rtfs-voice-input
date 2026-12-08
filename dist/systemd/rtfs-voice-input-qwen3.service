@@ -1,0 +1,18 @@
+# rtfs-voice-input：wyoming-faster-whisper ＋ Qwen3-ASR 0.6B（ONNX int4）
+# 安裝與設定見 docs/backends/wyoming-faster-whisper.md。
+# 所有後端都綁同一個位址，同時只能啟用一個。
+[Unit]
+Description=rtfs-voice-input STT backend: Qwen3-ASR 0.6B (wyoming-faster-whisper)
+
+[Service]
+ExecStart=%h/.local/share/rtfs-voice-input/venvs/wyoming-faster-whisper/bin/wyoming-faster-whisper \
+	--uri tcp://127.0.0.1:10300 \
+	--data-dir %h/.local/share/rtfs-voice-input/models \
+	--local-files-only \
+	--stt-library qwen3-asr \
+	--language zh \
+	--cpu-threads 2
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

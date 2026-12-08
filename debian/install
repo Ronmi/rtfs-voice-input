@@ -1,0 +1,3 @@
+build/rtfs-voice-input usr/bin
+dist/systemd/*.service usr/lib/systemd/user
+build/THIRD-PARTY-LICENSES usr/share/doc/rtfs-voice-input
